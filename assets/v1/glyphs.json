@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "mac_commit": "ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "glyphs": [
+    {
+      "symbol": "fractured",
+      "id": "fractured",
+      "category": "geometry",
+      "label": "撕裂环"
+    },
+    {
+      "symbol": "circle",
+      "id": "circle",
+      "category": "geometry",
+      "label": "极简圆"
+    },
+    {
+      "symbol": "echo",
+      "id": "echo",
+      "category": "geometry",
+      "label": "双环回声"
+    },
+    {
+      "symbol": "wave",
+      "id": "wave",
+      "category": "geometry",
+      "label": "水平声线"
+    },
+    {
+      "symbol": "dots",
+      "id": "dots",
+      "category": "paired",
+      "label": "双点脉冲"
+    },
+    {
+      "symbol": "ribbon",
+      "id": "ribbon",
+      "category": "geometry",
+      "label": "柔带"
+    },
+    {
+      "symbol": "ink",
+      "id": "ink",
+      "category": "geometry",
+      "label": "墨环"
+    },
+    {
+      "symbol": "orbit",
+      "id": "orbit",
+      "category": "geometry",
+      "label": "光轨"
+    },
+    {
+      "symbol": "prism",
+      "id": "prism",
+      "category": "geometry",
+      "label": "折面"
+    },
+    {
+      "symbol": "lattice",
+      "id": "lattice",
+      "category": "geometry",
+      "label": "干涉格"
+    },
+    {
+      "symbol": "spectrum",
+      "id": "spectrum",
+      "category": "instrument",
+      "label": "频谱柱"
+    },
+    {
+      "symbol": "telegraph",
+      "id": "telegraph",
+      "category": "instrument",
+      "label": "电报码"
+    },
+    {
+      "symbol": "needle",
+      "id": "needle",
+      "category": "instrument",
+      "label": "机械表针"
+    },
+    {
+      "symbol": "shutter",
+      "id": "shutter",
+      "category": "instrument",
+      "label": "六叶快门"
+    },
+    {
+      "symbol": "helix",
+      "id": "helix",
+      "category": "instrument",
+      "label": "双螺旋"
+    },
+    {
+      "symbol": "arcTree",
+      "id": "arcTree",
+      "category": "instrument",
+      "label": "电弧树"
+    },
+    {
+      "symbol": "magnetic",
+      "id": "magnetic",
+      "category": "instrument",
+      "label": "磁砂"
+    },
+    {
+      "symbol": "shuttle",
+      "id": "shuttle",
+      "category": "instrument",
+      "label": "导轨梭"
+    },
+    {
+      "symbol": "bellows",
+      "id": "bellows",
+      "category": "instrument",
+      "label": "手风琴折页"
+    },
+    {
+      "symbol": "parallax",
+      "id": "parallax",
+      "category": "geometry",
+      "label": "视差窗"
+    },
+    {
+      "symbol": "starGate",
+      "id": "starGate",
+      "category": "space",
+      "label": "狭缝星门"
+    },
+    {
+      "symbol": "terrain",
+      "id": "terrain",
+      "category": "space",
+      "label": "地形光台"
+    },
+    {
+      "symbol": "docking",
+      "id": "docking",
+      "category": "space",
+      "label": "对接信标"
+    },
+    {
+      "symbol": "uplink",
+      "id": "uplink",
+      "category": "space",
+      "label": "火星上行"
+    },
+    {
+      "symbol": "transfer",
+      "id": "transfer",
+      "category": "space",
+      "label": "转移轨道"
+    },
+    {
+      "symbol": "tomogram",
+      "id": "tomogram",
+      "category": "space",
+      "label": "断层扫描"
+    },
+    {
+      "symbol": "synapse",
+      "id": "synapse",
+      "category": "space",
+      "label": "突触图"
+    },
+    {
+      "symbol": "lunarRelay",
+      "id": "lunarRelay",
+      "category": "space",
+      "label": "月面中继"
+    },
+    {
+      "symbol": "registry",
+      "id": "registry",
+      "category": "space",
+      "label": "身份条码"
+    },
+    {
+      "symbol": "pixelFocus",
+      "id": "pixelFocus",
+      "category": "instrument",
+      "label": "点阵焦点"
+    },
+    {
+      "symbol": "celCockpit",
+      "id": "celCockpit",
+      "category": "space",
+      "label": "赛璐珞座舱"
+    },
+    {
+      "symbol": "almondEye",
+      "id": "almondEye",
+      "category": "single",
+      "label": "一线醒"
+    },
+    {
+      "symbol": "twinEyes",
+      "id": "twinEyes",
+      "category": "paired",
+      "label": "陶釉双瞳"
+    },
+    {
+      "symbol": "catEye",
+      "id": "catEye",
+      "category": "single",
+      "label": "猫瞳"
+    },
+    {
+      "symbol": "irisEye",
+      "id": "irisEye",
+      "category": "single",
+      "label": "虹膜折扇"
+    },
+    {
+      "symbol": "scanEye",
+      "id": "scanEye",
+      "category": "single",
+      "label": "纸窗"
+    },
+    {
+      "symbol": "radarEye",
+      "id": "radarEye",
+      "category": "single",
+      "label": "余光"
+    },
+    {
+      "symbol": "dotEye",
+      "id": "dotEye",
+      "category": "single",
+      "label": "点阵眼"
+    },
+    {
+      "symbol": "crescentEye",
+      "id": "crescentEye",
+      "category": "single",
+      "label": "月牙眼"
+    },
+    {
+      "symbol": "facetEye",
+      "id": "facetEye",
+      "category": "single",
+      "label": "拓印眼"
+    },
+    {
+      "symbol": "lensEye",
+      "id": "lensEye",
+      "category": "single",
+      "label": "镜头眼"
+    },
+    {
+      "symbol": "eyePinhole",
+      "id": "eyePinhole",
+      "category": "single",
+      "label": "针孔"
+    },
+    {
+      "symbol": "twinCapsules",
+      "id": "twinCapsules",
+      "category": "paired",
+      "label": "胶囊双点"
+    },
+    {
+      "symbol": "twinHollows",
+      "id": "twinHollows",
+      "category": "paired",
+      "label": "空心双点"
+    },
+    {
+      "symbol": "twinCrescents",
+      "id": "twinCrescents",
+      "category": "paired",
+      "label": "月牙双点"
+    },
+    {
+      "symbol": "twinPixels",
+      "id": "twinPixels",
+      "category": "paired",
+      "label": "像素双点"
+    },
+    {
+      "symbol": "twinAsymmetry",
+      "id": "twinAsymmetry",
+      "category": "paired",
+      "label": "大小眼"
+    },
+    {
+      "symbol": "sleepCross",
+      "id": "sleepCross",
+      "category": "paired",
+      "label": "迷糊下线"
+    },
+    {
+      "symbol": "twinEclipse",
+      "id": "twinEclipse",
+      "category": "paired",
+      "label": "双蚀"
+    },
+    {
+      "symbol": "reachyEyes",
+      "id": "twinReeds",
+      "category": "paired",
+      "label": "Reachy 大小眼"
+    },
+    {
+      "symbol": "mitosis",
+      "id": "mitosis",
+      "category": "living",
+      "label": "母泡分裂"
+    },
+    {
+      "symbol": "mycelium",
+      "id": "mycelium",
+      "category": "living",
+      "label": "菌丝取径"
+    },
+    {
+      "symbol": "jellyVeil",
+      "id": "jellyVeil",
+      "category": "living",
+      "label": "水母帘"
+    },
+    {
+      "symbol": "pollen",
+      "id": "pollen",
+      "category": "living",
+      "label": "散粉"
+    },
+    {
+      "symbol": "diatom",
+      "id": "diatom",
+      "category": "living",
+      "label": "硅藻舟"
+    },
+    {
+      "symbol": "shedSkin",
+      "id": "shedSkin",
+      "category": "living",
+      "label": "蜕壳"
+    },
+    {
+      "symbol": "coilingFern",
+      "id": "coilingFern",
+      "category": "living",
+      "label": "卷蕨"
+    },
+    {
+      "symbol": "dropletWalk",
+      "id": "dropletWalk",
+      "category": "living",
+      "label": "珠行"
+    },
+    {
+      "symbol": "murmuration",
+      "id": "murmuration",
+      "category": "living",
+      "label": "惊群"
+    },
+    {
+      "symbol": "tidePool",
+      "id": "tidePool",
+      "category": "living",
+      "label": "潮池"
+    },
+    {
+      "symbol": "afterimage",
+      "id": "afterimage",
+      "category": "raster",
+      "label": "余帧"
+    },
+    {
+      "symbol": "filmSplice",
+      "id": "filmSplice",
+      "category": "raster",
+      "label": "剪接"
+    },
+    {
+      "symbol": "stencil",
+      "id": "stencil",
+      "category": "raster",
+      "label": "漏印"
+    },
+    {
+      "symbol": "deadChannel",
+      "id": "deadChannel",
+      "category": "raster",
+      "label": "断讯"
+    },
+    {
+      "symbol": "ditherMoon",
+      "id": "ditherMoon",
+      "category": "raster",
+      "label": "抖点月"
+    },
+    {
+      "symbol": "foldedPrint",
+      "id": "foldedPrint",
+      "category": "raster",
+      "label": "折光片"
+    },
+    {
+      "symbol": "semaphore",
+      "id": "semaphore",
+      "category": "raster",
+      "label": "格旗"
+    },
+    {
+      "symbol": "frameSkip",
+      "id": "frameSkip",
+      "category": "raster",
+      "label": "跳格"
+    },
+    {
+      "symbol": "inkStamp",
+      "id": "inkStamp",
+      "category": "raster",
+      "label": "墨锈"
+    },
+    {
+      "symbol": "pinholeFilm",
+      "id": "pinholeFilm",
+      "category": "raster",
+      "label": "暗房显影"
+    },
+    {
+      "symbol": "counterweight",
+      "id": "counterweight",
+      "category": "kinetic",
+      "label": "配重"
+    },
+    {
+      "symbol": "domino",
+      "id": "domino",
+      "category": "kinetic",
+      "label": "倒伏"
+    },
+    {
+      "symbol": "flywheel",
+      "id": "flywheel",
+      "category": "kinetic",
+      "label": "飞锤"
+    },
+    {
+      "symbol": "escapement",
+      "id": "escapement",
+      "category": "kinetic",
+      "label": "擒纵"
+    },
+    {
+      "symbol": "hangingYoke",
+      "id": "hangingYoke",
+      "category": "kinetic",
+      "label": "迟摆"
+    },
+    {
+      "symbol": "ratchetLatch",
+      "id": "ratchetLatch",
+      "category": "kinetic",
+      "label": "棘止"
+    },
+    {
+      "symbol": "marbleTrack",
+      "id": "marbleTrack",
+      "category": "kinetic",
+      "label": "滚珠槽"
+    },
+    {
+      "symbol": "foldLever",
+      "id": "foldLever",
+      "category": "kinetic",
+      "label": "折铰"
+    },
+    {
+      "symbol": "dropPress",
+      "id": "dropPress",
+      "category": "kinetic",
+      "label": "落锤"
+    },
+    {
+      "symbol": "overstack",
+      "id": "overstack",
+      "category": "kinetic",
+      "label": "倾垛"
+    }
+  ],
+  "sha256": {
+    "GlyphCatalog.swift": "a84ca8c9526a8803dd5a6cb55c593a798b10f0e0e7c3c86b361565efdd966629",
+    "ConsolePreferences.swift": "304a32ab86537c35ee98700e7fab7e0e09edcc1aab322cba5b72e3e9ff3983a0",
+    "ConsoleShortcuts.swift": "0fbc4a86e5361b7aaa67a39e82f1d53d5ff49dc942928e2eb7d846a810c9ec6c"
+  }
+}

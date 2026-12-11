@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "origin": "synthetic; no microphones, recordings or source dialogue",
+  "duration_ms": 3800,
+  "events": [
+    {"at_ms":0,"type":"state","phase":"listening"},
+    {"at_ms":475,"type":"transcript","text":"你好，今天听点节拍。"},
+    {"at_ms":650,"type":"state","phase":"thinking"},
+    {"at_ms":1080,"type":"beat","strength":0.84},
+    {"at_ms":1240,"type":"caption","text":"这是合成回放，没有使用麦克风。"},
+    {"at_ms":1600,"type":"beat","strength":0.62},
+    {"at_ms":2120,"type":"beat","strength":0.84},
+    {"at_ms":2640,"type":"beat","strength":0.62},
+    {"at_ms":3180,"type":"interrupted"},
+    {"at_ms":3410,"type":"state","phase":"listening"}
+  ]
+}

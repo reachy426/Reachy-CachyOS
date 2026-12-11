@@ -1,0 +1,83 @@
+{
+  "mac_commit": "ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "swift_fixtures_sha256": {
+    "error.json": "6ad5d1e4043b9b8a5beba45ac6ea4eed1633d95e3a67e311fb824356c749a79f",
+    "events.json": "f052ff7cd93b987a2133dc46c1f332c376f8b45b05d71206d60dc5f78ba78b20",
+    "labs.json": "6250c462b25ffcab0f8af5d4f602e68cc0da85b2aee32b4b47dba378d72be37b",
+    "library.json": "baeda9a12238e91038004c617a758d62c44e550e853a1d9d5393e031c6a24776",
+    "settings.json": "54d6479615b2fb7f1aa7764b5f9ed3714d7cb7816e8aee73a6b8426c3aa19a64",
+    "state.json": "abc2cfc4b216c2cf162ca112610f3e91effacb8dcf7648aa021827c7812ee110"
+  },
+  "commands": {
+    "no_session": {
+      "status": 409,
+      "body": {
+        "code": "voice_inactive",
+        "message": "请先开始语音互动。"
+      }
+    },
+    "mute": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    "chat": {
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    "invalid": {
+      "status": 400,
+      "body": {
+        "code": "action",
+        "message": "文字输入不能为空"
+      }
+    },
+    "stopped": {
+      "status": 409,
+      "body": {
+        "code": "voice_inactive",
+        "message": "请先开始语音互动。"
+      }
+    }
+  },
+  "expired_websocket_close": 4401,
+  "snapshot": {
+    "version": "1.0.0",
+    "stage": "connected",
+    "offline": false,
+    "fake": true,
+    "bridgeId": "fake-fixture-v1",
+    "eventSeq": 801,
+    "future_field": 23,
+    "session": {
+      "mode": "voice",
+      "active": true,
+      "state": "LISTENING",
+      "muted": false,
+      "ttsReady": true
+    }
+  },
+  "gap": {
+    "seq": 0,
+    "t": 0,
+    "type": "socket",
+    "data": {
+      "state": "gap",
+      "oldest": 2,
+      "latest": 801
+    }
+  },
+  "replay": {
+    "seq": 2,
+    "t": 0.1,
+    "type": "future_fixture",
+    "data": {
+      "example": true
+    },
+    "replay": true,
+    "future_field": "ignore me"
+  }
+}

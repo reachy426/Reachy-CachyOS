@@ -1,0 +1,12 @@
+[package]
+name = "reachy-console"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+reachy-core = { path = "../core" }
+eframe = { version = "0.34.3", default-features = false, features = ["wgpu", "default_fonts", "accesskit", "wayland"] }
+png = "0.18"
+serde.workspace = true
+serde_json.workspace = true

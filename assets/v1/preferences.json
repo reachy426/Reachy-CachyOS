@@ -1,0 +1,21 @@
+{
+  "version":1,
+  "mac_commit":"ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "appearance":{
+    "storage":"UserDefaults.consoleAppearance (Swift Codable JSON Data, no source schema version)",
+    "on":["mark","markSpeed","markMotion","markGlitch","markCRT","stageHaloStyle","stageHaloColorEffect","glyphAccent"],
+    "off":["savedOffGlyph","reachyOffColor","reachyOffHaloTint","reachyOffHalo","offLabelStyle","offLabelCustomText"],
+    "material":["transparency","windowTint","glassBlur","windowBlurAmount","glassCaptureEnabled","stageCRT","stageDisplayMode","savedStageDisplayStack","stageOLED","savedStageBackdrop","savedStageDisplays","savedWideHalos","savedHaloAdditions","stageAutoHide"],
+    "captions":["language","transcriptTint","transcriptMotion","savedTranscriptMotion","savedReplyMotion","savedLyricMotion","savedCaptionFilters","savedCaptionLooks","transcriptHanTypeface","transcriptLatinTypeface","transcriptFonts","replyFonts","musicTitleStyle","musicLyricStyle"],
+    "prototype_palette":{"window":"#282B34","listening":"#60CFFF","speaking":"#FFC263","transcript":"#65B6BF","glyph":"#83CCD9","off":"#9B9CA1"},
+    "capture_policy":"never import or use old glassCaptureEnabled; Phase 1 opaque Frost/Flat only"
+  },
+  "shortcuts":{
+    "storage":"UserDefaults.consoleShortcuts (Swift Codable JSON Data; translated only with explicit review)",
+    "mac_defaults":{"settings":"Cmd+,","pin":"Cmd+Opt+T","fullScreen":"Cmd+Shift+F","textInput":"Cmd+Shift+I","mute":"Cmd+Shift+U","toggleLyrics":"Cmd+Shift+L","refreshLyrics":"Cmd+Opt+R","start":"Cmd+R","stop":"Cmd+Shift+S","panic":"Cmd+.","quit":"Cmd+Q"}
+  },
+  "other_mac_defaults":["pythonPath","repoPath","serial","demoMode","lastMode","musicOnly","interactionStartup","showTranscriptGlow","showMyTranscript"],
+  "startup_precedence":{"mac":"code < .env < non-empty process env; secrets separate via Keychain; settings catalog displays persisted value for process-restart rows when present","phase1":"immutable compiled defaults; explicitly imported portable settings are stored for review, never applied to the mock runtime or process environment"},
+  "shader_symbols":["stageDisplay","wideHalo","haloStudio","haloStudioTrail"],
+  "art":[{"ids":"Swift glyph raw IDs, shader/effect names and reference palette","policy":"IDs only; original art code/assets not copied until license cleared"},{"ids":"system CJK font","policy":"read installed font at runtime; never redistribute Apple font"},{"ids":"opaque Frost surface, two vector marks, PCM/replay fixtures","policy":"new project-generated demo assets, no screen sampling or personal recordings"}]
+}

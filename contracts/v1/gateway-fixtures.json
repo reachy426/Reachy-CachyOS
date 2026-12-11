@@ -1,0 +1,13 @@
+{
+  "reply":{"asr_fix":null,"emotion":"happy","intensity":0.4,"mood_delta":{"valence":0.1,"arousal":0.05},"action_hint":"nod","reply":"那就放点你喜欢的歌吧。"},
+  "asr":{"text":"合成语音测试","language":"zh","emotion":"neutral"},
+  "error":{"error":{"code":"capacity_exhausted","message":"节点暂不可用","retryable":true}},
+  "health":{"version":1,"boot_id":"b4a11f34-56e4-4319-9bf0-08b21f769b47","services":{"llm":{"state":"ready","model":"mock-llm","reason":null},"asr":{"state":"ready","model":"mock-asr","reason":null},"tts":{"state":"busy","model":"mock-tts","reason":"vram_low"}}},
+  "resources":{"version":1,"boot_id":"b4a11f34-56e4-4319-9bf0-08b21f769b47","sample_age_ms":50,"gpu":{"id":"0000:03:00.0","total_bytes":100,"used_bytes":99,"free_bytes":1},"admission":{"llm":{"can_accept":true,"min_headroom_bytes":1},"asr":{"can_accept":true,"min_headroom_bytes":null},"tts":{"can_accept":false,"min_headroom_bytes":10}}},
+  "tts_request":{"segment_id":0,"text":"合成测试","language":"zh","voice_id":"mock","emotion":"happy","intensity":0.4,"reference_id":"mock_happy_v1","format":"pcm_s16le","sample_rate_hz":16000,"channels":1},
+  "tts_frames":[
+    {"type":"start","request_id":"04f078d9-759f-4f6a-b95b-41d8d10b9a1f","segment_id":0,"format":"pcm_s16le","sample_rate_hz":16000,"channels":1},
+    {"type":"pcm","request_id":"04f078d9-759f-4f6a-b95b-41d8d10b9a1f","segment_id":0,"seq":0,"pcm_b64":"AQD//w=="},
+    {"type":"done","request_id":"04f078d9-759f-4f6a-b95b-41d8d10b9a1f","segment_id":0,"total_samples":2}
+  ]
+}

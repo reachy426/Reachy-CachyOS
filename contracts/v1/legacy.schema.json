@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://reachy.invalid/contracts/v1/legacy.schema.json",
+  "$defs": {
+    "error":{"type":"object","required":["code","message"],"properties":{"code":{"type":"string"},"message":{"type":"string"}}},
+    "accepted":{"type":"object","required":["ok"],"properties":{"ok":{"const":true}}},
+    "snapshot":{
+      "type":"object","required":["version","bridgeId","eventSeq","stage","session"],
+      "properties":{
+        "version":{"type":"string"},"bridgeId":{"type":"string"},"eventSeq":{"type":"integer","minimum":0},"stage":{"type":"string"},
+        "session":{"type":["object","null"],"properties":{"active":{"type":"boolean"},"mode":{"type":"string"},"muted":{"type":"boolean"},"state":{"type":"string"}}}
+      }
+    },
+    "event":{
+      "type":"object","required":["seq","t","type","data"],
+      "properties":{"seq":{"type":"integer","minimum":0},"t":{"type":"number"},"type":{"type":"string"},"data":{"type":"object"},"replay":{"type":"boolean"}}
+    },
+    "gap":{
+      "allOf":[{"$ref":"#/$defs/event"},{"properties":{"seq":{"const":0},"type":{"const":"socket"},"data":{"required":["state","oldest","latest"],"properties":{"state":{"const":"gap"},"oldest":{"type":"integer","minimum":1},"latest":{"type":"integer","minimum":0}}}}}]
+    }
+  }
+}

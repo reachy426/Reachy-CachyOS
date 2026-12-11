@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reachy.invalid/contracts/v1/gateway.schema.json",
+  "$defs": {
+    "uuid": {"type":"string","format":"uuid"},
+    "uint": {"type":"integer","minimum":0},
+    "emotion": {"enum":["neutral","happy","sad","angry","fearful","disgusted","surprised"]},
+    "hint": {"enum":["none","nod","agree","shake","tilt","perk","laugh","surprise","think","shy","curious","doze"]},
+    "intensity": {"type":"number","minimum":0,"maximum":1},
+    "reply": {
+      "type":"object", "additionalProperties":false,
+      "required":["asr_fix","emotion","intensity","mood_delta","action_hint","reply"],
+      "properties":{
+        "asr_fix":{"type":["string","null"],"minLength":1,"maxLength":600},
+        "emotion":{"$ref":"#/$defs/emotion"},
+        "intensity":{"$ref":"#/$defs/intensity"},
+        "mood_delta":{
+          "type":"object","additionalProperties":false,"required":["valence","arousal"],
+          "properties":{"valence":{"type":"number","minimum":-0.22,"maximum":0.22},"arousal":{"type":"number","minimum":-0.3,"maximum":0.3}}
+        },
+        "action_hint":{"$ref":"#/$defs/hint"},
+        "reply":{"type":"string","minLength":1,"maxLength":600}
+      }
+    },
+    "failure": {
+      "type":"object","required":["code","message","retryable"],
+      "properties":{
+        "code":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,63}$"},
+        "message":{"type":"string","minLength":1,"maxLength":600},
+        "retryable":{"type":"boolean"}
+      }
+    },
+    "error": {"type":"object","required":["error"],"properties":{"error":{"$ref":"#/$defs/failure"}}},
+    "worker": {
+      "type":"object","required":["state","model","reason"],
+      "properties":{
+        "state":{"enum":["ready","warming","busy","unavailable"]},
+        "model":{"type":["string","null"]},
+        "reason":{"enum":[null,"model_unloaded","queue_full","vram_low","engine_down","unknown"]}
+      }
+    },
+    "health": {
+      "type":"object","required":["version","boot_id","services"],
+      "properties":{
+        "version":{"const":1},"boot_id":{"$ref":"#/$defs/uuid"},
+        "services":{"type":"object","required":["llm","asr","tts"],"properties":{"llm":{"$ref":"#/$defs/worker"},"asr":{"$ref":"#/$defs/worker"},"tts":{"$ref":"#/$defs/worker"}}}
+      }
+    },
+    "gpu": {
+      "type":["object","null"],"required":["id","total_bytes","used_bytes","free_bytes"],
+      "properties":{"id":{"type":"string","pattern":"^[0-9a-fA-F]{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\\.[0-7]$"},"total_bytes":{"$ref":"#/$defs/uint"},"used_bytes":{"$ref":"#/$defs/uint"},"free_bytes":{"$ref":"#/$defs/uint"}}
+    },
+    "admission": {
+      "type":"object","required":["can_accept","min_headroom_bytes"],
+      "properties":{"can_accept":{"type":["boolean","null"]},"min_headroom_bytes":{"type":["integer","null"],"minimum":0}}
+    },
+    "resources": {
+      "type":"object","required":["version","boot_id","sample_age_ms","gpu","admission"],
+      "properties":{
+        "version":{"const":1},"boot_id":{"$ref":"#/$defs/uuid"},"sample_age_ms":{"$ref":"#/$defs/uint"},"gpu":{"$ref":"#/$defs/gpu"},
+        "admission":{"type":"object","required":["llm","asr","tts"],"properties":{"llm":{"$ref":"#/$defs/admission"},"asr":{"$ref":"#/$defs/admission"},"tts":{"$ref":"#/$defs/admission"}}}
+      }
+    },
+    "asr": {
+      "type":"object","required":["text","language","emotion"],
+      "properties":{"text":{"type":"string","maxLength":2000},"language":{"type":["string","null"]},"emotion":{"anyOf":[{"$ref":"#/$defs/emotion"},{"type":"null"}]}}
+    },
+    "voice_id": {"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},
+    "tts_request": {
+      "type":"object","additionalProperties":false,
+      "required":["segment_id","text","language","voice_id","emotion","intensity","reference_id","format","sample_rate_hz","channels"],
+      "properties":{
+        "segment_id":{"$ref":"#/$defs/uint"},"text":{"type":"string","minLength":1,"maxLength":600},
+        "language":{"enum":["auto","zh","en","mixed"]},"voice_id":{"$ref":"#/$defs/voice_id"},"emotion":{"$ref":"#/$defs/emotion"},"intensity":{"$ref":"#/$defs/intensity"},"reference_id":{"$ref":"#/$defs/voice_id"},
+        "format":{"const":"pcm_s16le"},"sample_rate_hz":{"const":16000},"channels":{"const":1}
+      }
+    },
+    "tts_frame": {
+      "type":"object","required":["type","request_id","segment_id"],
+      "properties":{"request_id":{"$ref":"#/$defs/uuid"},"segment_id":{"$ref":"#/$defs/uint"}},
+      "oneOf":[
+        {"required":["format","sample_rate_hz","channels"],"properties":{"type":{"const":"start"},"format":{"const":"pcm_s16le"},"sample_rate_hz":{"const":16000},"channels":{"const":1}}},
+        {"required":["seq","pcm_b64"],"properties":{"type":{"const":"pcm"},"seq":{"$ref":"#/$defs/uint"},"pcm_b64":{"type":"string","contentEncoding":"base64","minLength":4,"maxLength":16384}}},
+        {"required":["total_samples"],"properties":{"type":{"const":"done"},"total_samples":{"type":"integer","minimum":1,"maximum":480000}}},
+        {"required":["error"],"properties":{"type":{"const":"error"},"error":{"$ref":"#/$defs/failure"}}}
+      ]
+    }
+  }
+}
