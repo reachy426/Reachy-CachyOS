@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mac_commit": "ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "mac_commit": "311acdccc653f31b6046ead1157cc23a2f4f1ec2",
   "glyphs": [
     {
       "symbol": "fractured",
@@ -485,7 +485,7 @@
   ],
   "sha256": {
     "GlyphCatalog.swift": "a84ca8c9526a8803dd5a6cb55c593a798b10f0e0e7c3c86b361565efdd966629",
-    "ConsolePreferences.swift": "304a32ab86537c35ee98700e7fab7e0e09edcc1aab322cba5b72e3e9ff3983a0",
-    "ConsoleShortcuts.swift": "0fbc4a86e5361b7aaa67a39e82f1d53d5ff49dc942928e2eb7d846a810c9ec6c"
+    "ConsolePreferences.swift": "e61ddc055ba6f565882a30b1203d1aad3cb9a5608fd62eb5e6fcc8ef8011eccc",
+    "ConsoleShortcuts.swift": "419379ec5c2cbfce06a433647e833443c3bff2c27b560aac2cc15a9f88c7543c"
   }
 }

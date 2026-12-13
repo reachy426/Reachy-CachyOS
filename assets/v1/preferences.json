@@ -1,18 +1,20 @@
 {
   "version":1,
-  "mac_commit":"ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "mac_commit":"311acdccc653f31b6046ead1157cc23a2f4f1ec2",
   "appearance":{
     "storage":"UserDefaults.consoleAppearance (Swift Codable JSON Data, no source schema version)",
     "on":["mark","markSpeed","markMotion","markGlitch","markCRT","stageHaloStyle","stageHaloColorEffect","glyphAccent"],
     "off":["savedOffGlyph","reachyOffColor","reachyOffHaloTint","reachyOffHalo","offLabelStyle","offLabelCustomText"],
     "material":["transparency","windowTint","glassBlur","windowBlurAmount","glassCaptureEnabled","stageCRT","stageDisplayMode","savedStageDisplayStack","stageOLED","savedStageBackdrop","savedStageDisplays","savedWideHalos","savedHaloAdditions","stageAutoHide"],
     "captions":["language","transcriptTint","transcriptMotion","savedTranscriptMotion","savedReplyMotion","savedLyricMotion","savedCaptionFilters","savedCaptionLooks","transcriptHanTypeface","transcriptLatinTypeface","transcriptFonts","replyFonts","musicTitleStyle","musicLyricStyle"],
+    "font_fields":{"paths":["transcriptFonts","replyFonts","musicTitleStyle.fonts","musicLyricStyle.fonts"],"keys":["han","latin","size","traditional","japanese"]},
+    "bottom_glow":{"key":"savedBottomGlows","profiles":["on","off"],"enabled_by_default":false},
     "prototype_palette":{"window":"#282B34","listening":"#60CFFF","speaking":"#FFC263","transcript":"#65B6BF","glyph":"#83CCD9","off":"#9B9CA1"},
-    "capture_policy":"never import or use old glassCaptureEnabled; Phase 1 opaque Frost/Flat only"
+    "capture_policy":"Mac windowed stage only: glassCaptureEnabled, independent glassBlur (default 0.8). Never import capture permission or use screen sampling; Phase 1 opaque Frost/Solid only."
   },
   "shortcuts":{
     "storage":"UserDefaults.consoleShortcuts (Swift Codable JSON Data; translated only with explicit review)",
-    "mac_defaults":{"settings":"Cmd+,","pin":"Cmd+Opt+T","fullScreen":"Cmd+Shift+F","textInput":"Cmd+Shift+I","mute":"Cmd+Shift+U","toggleLyrics":"Cmd+Shift+L","refreshLyrics":"Cmd+Opt+R","start":"Cmd+R","stop":"Cmd+Shift+S","panic":"Cmd+.","quit":"Cmd+Q"}
+    "mac_defaults":{"settings":"Cmd+,","pin":"Cmd+Opt+T","mini":"Cmd+Shift+M","fullScreen":"Cmd+Shift+F","textInput":"Cmd+Shift+I","mute":"Cmd+Shift+U","toggleLyrics":"Cmd+Shift+L","refreshLyrics":"Cmd+Opt+R","start":"Cmd+R","stop":"Cmd+Shift+S","panic":"Cmd+.","quit":"Cmd+Q"}
   },
   "other_mac_defaults":["pythonPath","repoPath","serial","demoMode","lastMode","musicOnly","interactionStartup","showTranscriptGlow","showMyTranscript"],
   "startup_precedence":{"mac":"code < .env < non-empty process env; secrets separate via Keychain; settings catalog displays persisted value for process-restart rows when present","phase1":"immutable compiled defaults; explicitly imported portable settings are stored for review, never applied to the mock runtime or process environment"},

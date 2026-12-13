@@ -9,11 +9,13 @@ source_repo=$1
 python=$2
 [[ $python == /* && -x $python ]]
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
-revision=ea91f0ce6a4219f009770845295a8f660616b4bb
+revision=$(cat "$root/assets/v1/MAC_COMMIT")
+[[ $revision =~ ^[0-9a-f]{40}$ ]] || { echo 'Invalid Mac commit pin' >&2; exit 1; }
+printf 'Mac archive: %s\n' "$revision"
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/reachy-phase1.XXXXXXXX")
 trap 'rm -rf -- "$scratch"' EXIT
 mkdir "$scratch/source" "$scratch/home" "$scratch/swift-home" "$scratch/tmp"
-git -C "$source_repo" archive "$revision" | tar -xf - -C "$scratch/source"
+git --no-optional-locks -C "$source_repo" archive "$revision" | tar -xf - -C "$scratch/source"
 cd "$scratch/source"
 run_fake() {
   env -i HOME="$scratch/home" PATH="$PATH" TMPDIR="$scratch/tmp" PYTHONDONTWRITEBYTECODE=1 \
@@ -21,15 +23,26 @@ run_fake() {
 }
 
 if [[ ${3:-} == --freeze ]]; then
-  run_fake "$root/scripts/freeze_mac.py" catalog >"$scratch/catalog.log" 2>&1 &
+  # A failed worker must not leave a partially refreshed projection in the checkout.
+  output="$scratch/projection"
+  run_fake "$root/scripts/freeze_mac.py" catalog "$revision" "$output" >"$scratch/catalog.log" 2>&1 &
   catalog=$!
-  run_fake "$root/scripts/freeze_mac.py" bridge >"$scratch/bridge.log" 2>&1 &
+  run_fake "$root/scripts/freeze_mac.py" bridge "$revision" "$output" >"$scratch/bridge.log" 2>&1 &
   bridge=$!
   status=0
   wait "$catalog" || { tail -n 12 "$scratch/catalog.log"; status=1; }
   wait "$bridge" || { tail -n 12 "$scratch/bridge.log"; status=1; }
+  (( status == 0 )) || exit "$status"
+  [[ $(cat "$root/assets/v1/MAC_COMMIT") == "$revision" ]] || { echo 'Mac pin changed during freeze' >&2; exit 1; }
+  files=(assets/v1/settings.json assets/v1/glyphs.json contracts/v1/legacy-fixtures.json)
+  for file in "${files[@]}"; do
+    [[ -s "$output/$file" ]] || { echo "Missing projection: $file" >&2; exit 1; }
+  done
+  for file in "${files[@]}"; do
+    cmp -s "$output/$file" "$root/$file" || mv "$output/$file" "$root/$file"
+  done
   printf 'Inspect changes under assets/v1 and contracts/v1; legacy checkout untouched.\n'
-  exit "$status"
+  exit 0
 fi
 
 (run_fake scripts/check_file_size.py && run_fake scripts/gui_smoke.py) >"$scratch/python.log" 2>&1 &

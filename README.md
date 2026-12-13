@@ -1,6 +1,6 @@
 # Reachy-CachyOS
 
-Phase 1 无硬件切片。原 `Reachy` macOS/CLI 工作树不动。这里没有 Linux 驱动、网络请求、真实模型、采放设备或密钥存取；Rust 原生仍是候选，不代表已过 KWin 闸门。
+Phase 1 无硬件切片。Mac 冻结基线为 [`311acdc`](assets/v1/MAC_COMMIT)，只读已提交的 Git 归档，不改原 `Reachy` macOS/CLI 工作树。原型不接 Linux 驱动、网络服务、真实模型、采放设备或密钥；Rust 原生仍是候选，不代表已过 KWin 闸门。
 
 ## 项目计划
 
@@ -13,9 +13,9 @@ Phase 1 无硬件切片。原 `Reachy` macOS/CLI 工作树不动。这里没有 
 
 ## 项目进度（下一步工作）
 
-- **已跑通：** Phase 1 离线原型。已有 macOS 舞台截图；22 项 Rust 测试、格式检查、Clippy 和协议校验通过。旧 macOS 的 Swift 全量回归尚未通过，CachyOS 实机尚未验收。
-- **下一步优先做 Phase 2A：** 在目标环境验证 KWin 透明窗口与真实背景模糊（不支持时回退为不透明）、中文输入法的合成与候选确认、Tab 导航及 AT-SPI 读屏；记录 CPU、PSS 和帧间隔，再据结果决定是否比较其他 UI 技术栈。
-- **可并行准备：** 整理 PipeWire、Lite USB、V4L2/MPRIS 的实机测试清单；排查旧 macOS 的 Swift 全量回归失败。当前不把模拟结果计为真机通过。
+- **本仓已通过：** Phase 1 离线原型的 22 项 Rust 测试、格式检查、Clippy、协议与资产摘要校验。Mac 对话日志只作归档，不作为模型输入。
+- **Mac 对照：** `311acdc` 三次隔离回归的 GUI 均为 19/19；Swift 全量每轮 213 项，三轮中两轮全过，一轮出现字形像素断言失败。[复测记录与新增特性范围](docs/PHASE_1.md)列明尚未稳定的项目。
+- **下一步：[Phase 2A 实机清单](docs/PHASE_2A_CHECKLIST.md)。** 在 CachyOS / Plasma Wayland 验证 KWin 窗后模糊与不透明回退、Fcitx5、Tab 导航和 AT-SPI；按同场景对照 CPU、PSS、帧间隔，再决定 UI 技术栈。尚无 Linux 实机结果。
 
 ## 运行原型
 

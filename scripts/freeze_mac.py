@@ -8,8 +8,8 @@ import sys
 import time
 from pathlib import Path
 
-BASELINE = "ea91f0ce6a4219f009770845295a8f660616b4bb"
 ROOT = Path(__file__).resolve().parents[1]
+BASELINE = (ROOT / "assets/v1/MAC_COMMIT").read_text(encoding="ascii").strip()
 MAC = Path.cwd()
 SOURCE = Path("app-macos/Sources/ReachyConsole")
 FIXTURES = Path("app-macos/Tests/ReachyConsoleTests/Fixtures")
@@ -39,8 +39,7 @@ VLM_ENABLED VLM_BASE_URL VLM_MODEL VLM_TIMEOUT
 """.split())
 
 
-def dump(path: str, obj: dict) -> None:
-    destination = ROOT / path
+def dump(destination: Path, obj: dict) -> None:
     destination.parent.mkdir(exist_ok=True, parents=True)
     destination.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -49,7 +48,7 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def freeze_catalog(client, headers) -> None:
+def freeze_catalog(client, headers, output: Path) -> None:
     catalog = client.get("/api/catalog/settings", headers=headers).raise_for_status().json()
     items = catalog["items"]
     names = {row["env"] for row in items}
@@ -71,10 +70,10 @@ def freeze_catalog(client, headers) -> None:
             else:
                 assert raw == "", f"unexpected baseline for {name}"
                 row["clean_baseline"] = None
-    dump("assets/v1/settings.json", {"version": 1, "mac_commit": BASELINE, **catalog})
+    dump(output / "assets/v1/settings.json", {"version": 1, "mac_commit": BASELINE, **catalog})
 
 
-def freeze_bridge(client, headers, bus, websocket_error) -> None:
+def freeze_bridge(client, headers, bus, websocket_error, output: Path) -> None:
     def request(method, path, **kwargs):
         response = client.request(method, path, headers=headers, **kwargs)
         return {"status": response.status_code, "body": response.json()}
@@ -117,7 +116,7 @@ def freeze_bridge(client, headers, bus, websocket_error) -> None:
     projected["session"] = {
         k: snapshot["session"][k] for k in ("mode", "active", "state", "muted", "ttsReady")
     }
-    dump("contracts/v1/legacy-fixtures.json", {
+    dump(output / "contracts/v1/legacy-fixtures.json", {
         "mac_commit": BASELINE,
         "swift_fixtures_sha256": {p.name: digest(p) for p in sorted(FIXTURES.glob("*.json"))},
         "commands": commands, "expired_websocket_close": 4401,
@@ -125,7 +124,7 @@ def freeze_bridge(client, headers, bus, websocket_error) -> None:
     })
 
 
-def freeze_glyphs() -> None:
+def freeze_glyphs(output: Path) -> None:
     catalog = SOURCE / "Model/GlyphCatalog.swift"
     prefs = SOURCE / "Model/ConsolePreferences.swift"
     text = catalog.read_text(encoding="utf-8")
@@ -136,11 +135,18 @@ def freeze_glyphs() -> None:
     glyphs = [{"symbol": name, "id": ids.get(name, name), "category": categories[name], "label": label}
               for name, label in re.findall(r'case \.(\w+): "([^"]+)"', text) if name in categories]
     assert len({g["id"] for g in glyphs}) == len(categories) == 80
-    dump("assets/v1/glyphs.json", {"version": 1, "mac_commit": BASELINE, "glyphs": glyphs,
-         "sha256": {p.name: digest(p) for p in (catalog, prefs, SOURCE / "Model/ConsoleShortcuts.swift")}})
+    dump(output / "assets/v1/glyphs.json", {
+        "version": 1, "mac_commit": BASELINE, "glyphs": glyphs,
+        "sha256": {p.name: digest(p) for p in (catalog, prefs, SOURCE / "Model/ConsoleShortcuts.swift")},
+    })
 
 
 def main() -> None:
+    if not __debug__:
+        raise SystemExit("Freezing requires assertions; unset PYTHONOPTIMIZE and remove -O")
+    if len(sys.argv) != 4 or sys.argv[2] != BASELINE:
+        raise SystemExit("Expected the pinned archive revision from verify_mac.sh --freeze")
+    output = Path(sys.argv[3])
     if (MAC / ".git").exists() or (MAC / ".env").exists() or MAC == ROOT:
         raise SystemExit("Run only in an isolated source archive without .env")
     if any(name.endswith("_API_KEY") for name in os.environ):
@@ -154,11 +160,11 @@ def main() -> None:
     app = create_app(fake=True, auto_connect=False)
     headers = {"Authorization": f"Bearer {TOKEN}"}
     with TestClient(app) as client:
-        if sys.argv[1:] == ["catalog"]:
-            freeze_catalog(client, headers)
-            freeze_glyphs()
-        elif sys.argv[1:] == ["bridge"]:
-            freeze_bridge(client, headers, app.state.bus, WebSocketDisconnect)
+        if sys.argv[1] == "catalog":
+            freeze_catalog(client, headers, output)
+            freeze_glyphs(output)
+        elif sys.argv[1] == "bridge":
+            freeze_bridge(client, headers, app.state.bus, WebSocketDisconnect, output)
         else:
             raise SystemExit("Expected catalog or bridge")
 

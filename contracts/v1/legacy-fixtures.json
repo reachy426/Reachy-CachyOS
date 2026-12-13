@@ -1,12 +1,12 @@
 {
-  "mac_commit": "ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "mac_commit": "311acdccc653f31b6046ead1157cc23a2f4f1ec2",
   "swift_fixtures_sha256": {
     "error.json": "6ad5d1e4043b9b8a5beba45ac6ea4eed1633d95e3a67e311fb824356c749a79f",
-    "events.json": "f052ff7cd93b987a2133dc46c1f332c376f8b45b05d71206d60dc5f78ba78b20",
+    "events.json": "e51b3ebf092a1e3b04c90952b877e53775045dd6929f360bcb5bbaeb9aaa3d7a",
     "labs.json": "6250c462b25ffcab0f8af5d4f602e68cc0da85b2aee32b4b47dba378d72be37b",
     "library.json": "baeda9a12238e91038004c617a758d62c44e550e853a1d9d5393e031c6a24776",
-    "settings.json": "54d6479615b2fb7f1aa7764b5f9ed3714d7cb7816e8aee73a6b8426c3aa19a64",
-    "state.json": "abc2cfc4b216c2cf162ca112610f3e91effacb8dcf7648aa021827c7812ee110"
+    "settings.json": "7b0fb9e07657ddacae3a36cbea91f89d0cc61f5087b97d2f491fd7a596951292",
+    "state.json": "ac71ebb1c6af4f4aa5e8e7fc3c1380f20071ac7b2f750c173e20ab263ec9d248"
   },
   "commands": {
     "no_session": {

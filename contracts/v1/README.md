@@ -14,4 +14,15 @@ HTTP 400/413/422 输入、401/403 鉴权、404 未找到、429 排队、503 未�
 
 ASR WAV：16 kHz、单声道、PCM16LE ≤30 s，multipart ≤1 MiB；测试只从确定性整数波形生成 WAV，无个人语音。TTS：同请求/段 ID，`start → pcm(seq=0..n) → done/error`，每行 ≤16 KiB、每段 ≤480,000 样本，base64 后字节为偶数，成功至少一份非静音样本且总数匹配；Transport chunk 不是行边界，无终态 EOF 失败。`done` 不代表播完；只在输出端报告当前 generation 首非静音消费时提交（静音用等价 marker），句末以消费的句尾 marker 判定；首声硬截止 12 s，Stop 先撤代，回落先核对输出未提交。
 
-`legacy-fixtures.json` 为只读 Mac HEAD 的 fake bridge 结果 + 明示的扩展字段；`replay.json` 是确定性合成舞台事件，不含原始音频、用户历史或采集桌面。真实传输、工具事务、真实设备音频、时延均不通过此资产验收。
+`legacy-fixtures.json` 来自[固定的 Mac 提交](../../assets/v1/MAC_COMMIT)的隔离归档，不跟随工作树 HEAD。只保存 fake bridge 的命令、快照、事件投影和 Swift 夹具的摘要，不复制原始夹具。`replay.json` 是确定性合成舞台事件，不含原始音频、用户历史或采集桌面。真实传输、工具事务、真实设备音频、时延均不通过此资产验收。
+
+## 歌词缓存：Phase 2E 扩展，不属于 v1
+
+`311acdc` 的 `app/api_lyrics.py` 定义了以下鉴权命令。不将它们写入 `legacy.schema.json`：成功体是完整歌词状态（含 `revision` 和 `cache.{limit,count,bytes,failed}`），不是 v1 的 `accepted`，离线原型也不持久化歌词。
+
+| Mac 路由 | 请求及语义 |
+|---|---|
+| `POST /api/music/lyrics/cache` | 仅接受 `{"limit":200}` 形式的严格整数，范围枚举 `0/50/100/200/500/1000/2000`；默认 200，0 清空并禁用。 |
+| `POST /api/music/lyrics/cache/clear` | 无需请求体；清空条目但保留上限。 |
+
+无凭证 401，非法上限或多余字段 422，缓存写入失败 500。2E 再为歌词状态、修订号和清空期间的在途查询建立独立契约；不扩展推理网关，不导入 Mac 缓存或歌词正文。

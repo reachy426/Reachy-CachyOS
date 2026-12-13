@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "mac_commit": "ea91f0ce6a4219f009770845295a8f660616b4bb",
+  "mac_commit": "311acdccc653f31b6046ead1157cc23a2f4f1ec2",
   "groups": [
     "brain",
     "conn",
@@ -533,7 +533,7 @@
     {
       "env": "TTS_REF_TEXT",
       "group": "voice",
-      "label": "克隆参考文本",
+      "label": "克隆参考文本（留空仅用声纹）",
       "type": "text",
       "restart": "tts",
       "secret": false,
@@ -734,21 +734,6 @@
       "importable": false
     },
     {
-      "env": "LLM_PROVIDER",
-      "group": "brain",
-      "label": "云端对话模型供应商",
-      "type": "choice",
-      "restart": "llm",
-      "choices": [
-        "deepseek",
-        "ark",
-        "openai"
-      ],
-      "secret": false,
-      "migration": "只兼容",
-      "importable": false
-    },
-    {
       "env": "LLM_MODE",
       "group": "brain",
       "label": "对话路由",
@@ -758,7 +743,23 @@
         "auto",
         "cloud",
         "local",
-        "smart"
+        "smart",
+        "gemma"
+      ],
+      "secret": false,
+      "migration": "只兼容",
+      "importable": false
+    },
+    {
+      "env": "LLM_PROVIDER",
+      "group": "brain",
+      "label": "云端对话模型供应商",
+      "type": "choice",
+      "restart": "llm",
+      "choices": [
+        "deepseek",
+        "ark",
+        "openai"
       ],
       "secret": false,
       "migration": "只兼容",

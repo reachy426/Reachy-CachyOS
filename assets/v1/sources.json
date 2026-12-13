@@ -1,10 +1,11 @@
 {
   "version":1,
+  "mac_commit":"311acdccc653f31b6046ead1157cc23a2f4f1ec2",
   "rule":"Exact upstream revision, file names, SHA-256, and license/consent evidence required before any real import or distribution. null digest = not acquired/not approved. Coverage of a model card does not extend to training data, voices or bundled linguistic data.",
   "imports":[
-    {"id":"legacy-turns","source":"explicit JSONL file from brain/dialogue_log.py @ ea91f0ce6a42","format":"unversioned UTF-8 lines: ts,turn,engine,user,reply,status","authorization":"local user-selected file; never send to network","sha256":"computed on import"},
-    {"id":"legacy-profile","source":"explicit profile.json from brain/memory.py @ ea91f0ce6a42","format":"unversioned UTF-8 JSON {profile}","authorization":"local user-selected file only","sha256":"computed on import"},
-    {"id":"legacy-env","source":"explicit .env file from app/settings_store.py @ ea91f0ce6a42","format":"unversioned KEY=value with quotes/comments, never evaluated","authorization":"only portable typed allowlist; no secrets/paths; do not discover sources","sha256":"computed over canonical allowlisted values, never over secret entries"}
+    {"id":"legacy-turns","source":"explicit append-only JSONL archive (never model input) from brain/dialogue_log.py @ 311acdccc653","format":"unversioned UTF-8 lines: ts,turn,engine,user,reply,status","authorization":"local user-selected file; never send to network","sha256":"computed on import"},
+    {"id":"legacy-profile","source":"historical profile.json from brain/memory.py @ c00bacd43cbb (removed in 41e0588; import-only)","format":"unversioned UTF-8 JSON {profile}","authorization":"local user-selected file only","sha256":"computed on import"},
+    {"id":"legacy-env","source":"explicit .env file from app/settings_store.py @ 311acdccc653","format":"unversioned KEY=value with quotes/comments, never evaluated","authorization":"only portable typed allowlist; no secrets/paths; do not discover sources","sha256":"computed over canonical allowlisted values, never over secret entries"}
   ],
   "artifacts":[
     {"id":"sensevoice-upstream","kind":"inference_weights","ref":"https://huggingface.co/FunAudioLLM/SenseVoiceSmall/tree/3847d57b6bdf2dd8875cb1508d2af43d80a16bf7","format":"PyTorch checkpoint","file":"model.pt","sha256":"833ca2dcfdf8ec91bd4f31cfac36d6124e0c459074d5e909aec9cabe6204a3ea","hash_evidence":"upstream Hugging Face tree LFS OID; no bytes acquired","license":"FunASR Model Open Source License v1.1 (model card points to MODEL_LICENSE, attribution/model-name retention and conduct/termination terms); not an Apache grant for legacy ONNX","state":"hold"},
